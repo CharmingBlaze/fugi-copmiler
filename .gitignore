@@ -1,0 +1,26 @@
+# Binaries / local builds (repo root only — do not ignore cmd/fuji/)
+/fuji
+/fuji.exe
+/fuji-lsp
+/fuji-lsp.exe
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Go
+*.test
+*.out
+/vendor/
+
+# Profiles / local artifacts
+cpu.prof
+mem.prof
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~

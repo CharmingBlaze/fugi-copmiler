@@ -1,0 +1,42 @@
+// Object-oriented pattern with closures
+
+func createCounter(start) {
+    let count = start;
+    
+    return {
+        increment() {
+            count += 1;
+            return count;
+        },
+        
+        decrement() {
+            count -= 1;
+            return count;
+        },
+        
+        get() {
+            return count;
+        },
+        
+        reset(value) {
+            count = value;
+        }
+    };
+}
+
+let counter1 = createCounter(0);
+let counter2 = createCounter(100);
+
+print("Counter 1:");
+print(counter1.increment());
+print(counter1.increment());
+print(counter1.increment());
+print("Current:", counter1.get());
+
+print("\nCounter 2:");
+print(counter2.decrement());
+print(counter2.decrement());
+print("Current:", counter2.get());
+
+counter1.reset(50);
+print("\nCounter 1 after reset:", counter1.get());

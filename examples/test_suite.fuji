@@ -1,0 +1,155 @@
+// Fuji Language Test Suite
+
+print("=== Fuji Language Test Suite ===\n");
+
+// Test 1: Basic arithmetic
+print("Test 1: Arithmetic");
+let a = 10;
+let b = 5;
+print("  10 + 5 =", a + b);
+print("  10 - 5 =", a - b);
+print("  10 * 5 =", a * b);
+print("  10 / 5 =", a / b);
+print("  10 % 3 =", 10 % 3);
+let m = 17;
+m %= 5;
+print("  17 %= 5 =>", m);
+
+// Test 2: String operations
+print("\nTest 2: Strings");
+let greeting = "Hello";
+let name = "World";
+print("  Concatenation:", greeting + ", " + name + "!");
+print("  Length:", len("Fuji"));
+
+// Test 3: Boolean logic
+print("\nTest 3: Boolean Logic");
+let t = true;
+let f = false;
+print("  true && false =", t && f);
+print("  true || false =", t || f);
+print("  !true =", !t);
+
+// Test 4: Comparisons
+print("\nTest 4: Comparisons");
+print("  5 > 3 =", 5 > 3);
+print("  5 < 3 =", 5 < 3);
+print("  5 == 5 =", 5 == 5);
+print("  5 != 3 =", 5 != 3);
+
+// Test 5: Functions
+print("\nTest 5: Functions");
+func add(x, y) {
+    return x + y;
+}
+
+func factorial(n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+print("  add(3, 7) =", add(3, 7));
+print("  factorial(5) =", factorial(5));
+
+// Test 6: Closures
+print("\nTest 6: Closures");
+func makeAdder(x) {
+    return func(y) {
+        return x + y;
+    };
+}
+
+let add5 = makeAdder(5);
+let add10 = makeAdder(10);
+print("  add5(3) =", add5(3));
+print("  add10(3) =", add10(3));
+
+// Test 7: Arrays
+print("\nTest 7: Arrays");
+let arr = [1, 2, 3, 4, 5];
+print("  Array:", arr);
+print("  Length:", len(arr));
+print("  arr[0] =", arr[0]);
+print("  arr[4] =", arr[4]);
+
+push(arr, 6);
+print("  After push(6):", arr);
+
+let last = pop(arr);
+print("  Popped:", last);
+print("  After pop:", arr);
+
+// Test 8: Objects
+print("\nTest 8: Objects");
+let point = {
+    x: 10,
+    y: 20,
+    
+    distance() {
+        return sqrt(this.x * this.x + this.y * this.y);
+    }
+};
+
+print("  Point:", point);
+print("  x =", point.x);
+print("  y =", point.y);
+print("  Distance from origin:", point.distance());
+
+// Test 9: Type system
+print("\nTest 9: Type System");
+print("  type(42) =", type(42));
+print("  type(\"hello\") =", type("hello"));
+print("  type(true) =", type(true));
+print("  type(null) =", type(null));
+print("  type([1,2,3]) =", type([1, 2, 3]));
+print("  type({x: 10}) =", type({x: 10}));
+
+// Test 10: Type conversion
+print("\nTest 10: Type Conversion");
+print("  number(\"42\") =", number("42"));
+print("  string(42) =", string(42));
+print("  number(\"3.14\") =", number("3.14"));
+
+// Test 11: Math functions
+print("\nTest 11: Math Functions");
+print("  abs(-10) =", abs(-10));
+print("  sqrt(16) =", sqrt(16));
+print("  sqrt(2) =", sqrt(2));
+
+// Test 12: For-of loops
+print("\nTest 12: For-of loops");
+let items = ["apple", "banana", "cherry"];
+print("  Items:");
+for (let item of items) {
+    print("    -", item);
+}
+
+print("  With index:");
+for (let i, item of items) {
+    print("    [" + string(i) + "]", item);
+}
+
+// Test 13: Scope
+print("\nTest 13: Variable Scope");
+let global = "global";
+func testScope() {
+    let local = "local";
+    print("  Inside function - global:", global);
+    print("  Inside function - local:", local);
+}
+testScope();
+print("  Outside function - global:", global);
+
+// Test 14: Recursion
+print("\nTest 14: Recursion");
+func countdown(n) {
+    if (n <= 0) {
+        print("  Liftoff!");
+        return;
+    }
+    print("  ", n);
+    countdown(n - 1);
+}
+countdown(5);
+
+print("\n=== ALL TESTS COMPLETED ===");

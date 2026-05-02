@@ -1,0 +1,123 @@
+// RPG Game Simulation with Closures and OOP
+
+print("=== RPG BATTLE SIMULATOR ===\n");
+
+// Character factory function
+func createCharacter(name, health, attack) {
+    return {
+        name: name,
+        health: health,
+        maxHealth: health,
+        attack: attack,
+        alive: true,
+        
+        takeDamage(amount) {
+            this.health -= amount;
+            if (this.health < 0) {
+                this.health = 0;
+            }
+            
+            print(this.name + " takes " + string(amount) + " damage! (HP: " + string(this.health) + "/" + string(this.maxHealth) + ")");
+            
+            if (this.health == 0 && this.alive) {
+                this.die();
+            }
+        },
+        
+        attackTarget(target) {
+            let damage = this.attack + number(random() * 5);
+            print(this.name + " attacks " + target.name + "!");
+            target.takeDamage(damage);
+        },
+        
+        heal(amount) {
+            this.health += amount;
+            if (this.health > this.maxHealth) {
+                this.health = this.maxHealth;
+            }
+            print(this.name + " heals for " + string(amount) + " HP!");
+        },
+        
+        die() {
+            this.alive = false;
+            print(">>> " + this.name + " has been defeated! <<<");
+        },
+        
+        status() {
+            print(this.name + " - HP: " + string(this.health) + "/" + string(this.maxHealth) + " ATK: " + string(this.attack));
+        }
+    };
+}
+
+// Item system
+func createPotion(healAmount) {
+    return {
+        name: "Health Potion",
+        healAmount: healAmount,
+        
+        use(target) {
+            print("Using " + this.name + " on " + target.name);
+            target.heal(this.healAmount);
+        }
+    };
+}
+
+// Battle system
+func battle(player, enemy) {
+    print("\n--- BATTLE START ---");
+    player.status();
+    enemy.status();
+    print("");
+    
+    let turn = 1;
+    
+    while (player.alive && enemy.alive) {
+        print("Turn " + string(turn) + ":");
+        
+        // Player turn
+        if (player.health < 30 && random() > 0.5) {
+            let potion = createPotion(20);
+            potion.use(player);
+        } else {
+            player.attackTarget(enemy);
+        }
+        
+        if (!enemy.alive) break;
+        
+        // Enemy turn
+        enemy.attackTarget(player);
+        
+        print("");
+        turn += 1;
+    }
+    
+    print("--- BATTLE END ---\n");
+    
+    if (player.alive) {
+        print("VICTORY! " + player.name + " wins!");
+    } else {
+        print("DEFEAT! " + enemy.name + " wins!");
+    }
+}
+
+// Create characters
+let hero = createCharacter("Hero", 100, 15);
+let goblin = createCharacter("Goblin", 50, 10);
+let dragon = createCharacter("Dragon", 150, 20);
+
+// First battle
+battle(hero, goblin);
+
+print("\n");
+sleep(100);
+
+// Second battle
+if (hero.alive) {
+    hero.heal(50);
+    print("\n" + hero.name + " prepares for the next battle...");
+    sleep(100);
+    print("");
+    battle(hero, dragon);
+}
+
+print("\n=== GAME OVER ===");

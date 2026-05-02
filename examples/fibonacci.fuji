@@ -1,0 +1,13 @@
+// Fibonacci sequence calculator
+
+func fib(n) {
+    if (n <= 1) {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+
+print("Fibonacci sequence:");
+for (let i = 0; i < 15; i += 1) {
+    print("fib(" + string(i) + ") = " + string(fib(i)));
+}

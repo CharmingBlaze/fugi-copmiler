@@ -1,0 +1,67 @@
+// Arrays and objects demonstration
+
+print("=== Arrays ===");
+let numbers = [1, 2, 3, 4, 5];
+print("Original array:", numbers);
+
+// Array iteration
+print("\nIterating with for-of:");
+for (let num of numbers) {
+    print("  Value:", num);
+}
+
+print("\nIterating with index:");
+for (let i, num of numbers) {
+    print("  Index", i, "- Value:", num);
+}
+
+// Array operations
+let doubled = [];
+for (let num of numbers) {
+    push(doubled, num * 2);
+}
+print("\nDoubled array:", doubled);
+
+print("\n=== Objects ===");
+let person = {
+    name: "Alice",
+    age: 30,
+    city: "New York",
+    
+    greet() {
+        print("Hello, I'm " + this.name + " from " + this.city);
+    },
+    
+    birthday() {
+        this.age += 1;
+        print(this.name + " is now " + string(this.age) + " years old!");
+    }
+};
+
+person.greet();
+person.birthday();
+person.birthday();
+
+print("\n=== Nested structures ===");
+let game = {
+    player: {
+        name: "Hero",
+        health: 100,
+        x: 0,
+        y: 0
+    },
+    
+    inventory: ["sword", "shield", "potion"],
+    
+    move(dx, dy) {
+        this.player.x += dx;
+        this.player.y += dy;
+        print(this.player.name + " moved to (" + 
+              string(this.player.x) + ", " + 
+              string(this.player.y) + ")");
+    }
+};
+
+game.move(5, 3);
+game.move(-2, 4);
+print("Inventory:", game.inventory);

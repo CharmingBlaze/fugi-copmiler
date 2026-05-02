@@ -1,0 +1,67 @@
+// Control flow demonstration
+
+print("=== If-Else ===");
+let score = 85;
+
+if (score >= 90) {
+    print("Grade: A");
+} else if (score >= 80) {
+    print("Grade: B");
+} else if (score >= 70) {
+    print("Grade: C");
+} else if (score >= 60) {
+    print("Grade: D");
+} else {
+    print("Grade: F");
+}
+
+print("\n=== Switch Statement ===");
+let day = 3;
+
+switch (day) {
+    case 1:
+        print("Monday");
+        break;
+    
+    case 2:
+        print("Tuesday");
+        break;
+    
+    case 3:
+        print("Wednesday");
+        break;
+    
+    case 4:
+        print("Thursday");
+        break;
+    
+    case 5:
+        print("Friday");
+        break;
+    
+    default:
+        print("Weekend");
+}
+
+print("\n=== While Loop ===");
+let i = 0;
+while (i < 5) {
+    print("Count:", i);
+    i += 1;
+}
+
+print("\n=== For Loop ===");
+for (let j = 0; j < 5; j += 1) {
+    print("Loop:", j);
+}
+
+print("\n=== Break and Continue ===");
+for (let k = 0; k < 10; k += 1) {
+    if (k == 3) {
+        continue;  // Skip 3
+    }
+    if (k == 7) {
+        break;  // Stop at 7
+    }
+    print("Number:", k);
+}
